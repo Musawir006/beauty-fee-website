@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Fee Andrea Müller – Kostenlose Beauty-Beratung in Kriftel</title>
+<meta name="description" content="Andrea Müller, deine Beauty Fee aus Kriftel: kostenlose Hautpflege- und Make-up-Beratung, Beauty Partys, Detox für die Haut und Beauty Mobil – ich komme zu dir nach Hause.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#2b1424; --plum2:#43203a; --rose:#d77f97; --rose-l:#f4b8c6; --blush:#fdf0f3; --text:#3a2a33;
+  --grad:linear-gradient(100deg,var(--plum) 0%,#7a3a5c 45%,var(--rose) 100%);
+  --serif:'Playfair Display',Georgia,serif; --sans:Poppins,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);line-height:1.7;font-size:16px;background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+em{font-style:italic;color:var(--rose-l)}
+.wrap{width:min(1140px,92%);margin:auto}
+.center{text-align:center}
+.kicker{font-size:.95rem;letter-spacing:.04em;margin-bottom:.6rem}
+.divider{width:min(380px,60%);height:2px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:1.6rem auto 2.6rem}
+.pill{display:inline-block;padding:.45rem 1.1rem;border-radius:99px;background:rgba(43,20,36,.85);color:#fff;font-size:.85rem;font-weight:500}
+
+/* Buttons – Verlauf wie Referenz, mit "grow" Hover */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.8rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 25px -10px rgba(183,92,120,.7);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:scale(1.07);box-shadow:0 14px 30px -10px rgba(183,92,120,.9)}
+.btn svg{width:20px;height:20px}
+.btn.light{background:#fff;color:var(--plum);border:2px solid var(--plum)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,padding .4s;padding:1.1rem 0}
+header.scrolled{background:rgba(43,20,36,.92);backdrop-filter:blur(8px);padding:.5rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{color:#fff;display:block;width:210px}
+.logo svg{width:100%;height:auto}
+.menu{display:flex;gap:1.8rem;align-items:center;list-style:none}
+.menu a{color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;position:relative}
+.menu a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--rose-l);transition:width .3s}
+.menu a:not(.cta):hover::after{width:100%}
+.menu .cta{border:2px solid #fff;border-radius:12px;padding:.55rem 1.2rem;transition:background .3s,color .3s}
+.menu .cta:hover{background:#fff;color:var(--plum)}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger svg{width:30px;height:30px}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;overflow:hidden;background:var(--plum)}
+.hero-bg{position:absolute;inset:-15% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23f4b8c6' stroke-width='3' stroke-linecap='round' opacity='.35'%3E%3Cpath d='M20 40q25 20 50 0M26 47l-5 8M38 52l-2 9M50 52l3 9M62 47l6 7'/%3E%3Cpath d='M130 150q25 20 50 0M136 157l-5 8M148 162l-2 9M160 162l3 9M172 157l6 7'/%3E%3Cpath d='M160 50l0 16M152 58h16M154 52l12 12M166 52l-12 12'/%3E%3C/g%3E%3Cpath d='M60 150c-4-7-14-3-10 5l10 9 10-9c4-8-6-12-10-5z' fill='%23d77f97' opacity='.45'/%3E%3Cpath d='M120 95c18-10 40-10 52 0-14 10-38 10-52 0z' fill='%23d77f97' opacity='.22'/%3E%3C/svg%3E");will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(43,20,36,.35),rgba(43,20,36,.92) 75%)}
+.hero-inner{position:relative;z-index:2;padding:8rem 0 4rem}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);margin:1.4rem auto 2.2rem;max-width:900px}
+.hero .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.trust{position:relative;z-index:2;width:100%;padding-bottom:5.5rem}
+.trust p{margin-bottom:1rem;opacity:.85}
+
+/* Laufband */
+.marquee{overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:inline-flex;gap:3rem;animation:marquee 40s linear infinite}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--rose-l)}
+.marquee span::after{content:"♥";font-style:normal;color:var(--rose);margin-left:3rem;font-size:.9rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Weiße Karte, die über den dunklen Bereich ragt */
+.overlap{position:relative;background:linear-gradient(var(--plum) 0 45%,transparent 45%)}
+.overlap.rev{background:linear-gradient(transparent 0 55%,var(--plum) 55%)}
+.card{position:relative;background:#fff;border:2px solid var(--plum);border-radius:22px;padding:clamp(1.8rem,4vw,3.5rem);box-shadow:0 25px 60px -25px rgba(43,20,36,.45);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%23f4b8c6' stroke-width='2' opacity='.45'%3E%3Cpath d='M250 20c-40 40-60 100-50 170M232 60c-20-8-34-4-44 8 14 8 30 6 44-8zM222 100c22-12 36-10 46 0-14 10-30 10-46 0zM212 140c-20-8-34-4-44 8 14 8 30 6 44-8z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top/300px;pointer-events:none}
+.card > *{position:relative}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.split h2{margin:1rem 0}
+.split p{margin-bottom:1rem}
+.photo-frame{justify-self:center;width:min(320px,100%);aspect-ratio:1;border-radius:50%;padding:10px;background:var(--grad);box-shadow:0 20px 45px -15px rgba(183,92,120,.6)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid #fff}
+
+.chev{display:block;margin:2.2rem auto 0;width:34px;color:var(--plum);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+section{padding:5rem 0}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.counter-card{border-radius:22px;padding:3rem 2rem;text-align:center;background:var(--blush);box-shadow:0 20px 45px -20px rgba(43,20,36,.35)}
+.counter{font-family:var(--serif);font-size:clamp(4rem,10vw,6.5rem);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter-card p{font-weight:500;margin-top:.6rem}
+.proof .txt{text-align:center}
+.proof .txt p{margin-bottom:1.1rem}
+
+/* Dunkler Angebotsbereich */
+.dark{background:radial-gradient(ellipse at 70% 30%,var(--plum2),var(--plum) 60%);color:#fff}
+.dark h2{color:#fff}
+.dark .divider{background:linear-gradient(90deg,transparent,#fff,transparent)}
+.phase{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:start;padding:3rem 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.phase:last-child{border:0}
+.phase.flip{grid-template-columns:1fr 300px}
+.phase.flip .phase-info{order:2}
+.phase-title{display:flex;align-items:center;gap:.7rem;font-size:2.1rem}
+.phase-title svg{width:42px;color:var(--rose-l)}
+.phase-info .sub{font-weight:600;margin-top:1rem}
+.phase-info .meta{font-style:italic;font-size:.95rem}
+.phase-info .meta b{color:var(--rose-l);font-weight:500}
+.phase-info p.desc{font-size:.92rem;margin:1rem 0 1.4rem;opacity:.9}
+.phase-info .btn{margin-bottom:.8rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tile{background:linear-gradient(160deg,#fff,#f6e6eb);color:var(--text);border-radius:18px;padding:1.4rem 1.1rem;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);transition:transform .35s}
+.tile:hover{transform:scale(1.06)}
+.tile h3{font-family:var(--sans);font-size:.92rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--plum)}
+.tile svg{width:62px;height:62px;margin:.9rem auto;color:var(--rose)}
+.tile p{font-size:.88rem;line-height:1.5}
+
+/* Alternierende Blöcke */
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin:3rem 0}
+.alt.flip .alt-txt{order:2}
+.alt-txt{text-align:center;padding:0 1rem}
+.alt-txt h3{font-size:1.7rem;margin-bottom:1rem}
+.alt-img{aspect-ratio:4/3;border-radius:22px;background:var(--grad);display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .4s;box-shadow:0 25px 50px -20px rgba(43,20,36,.5)}
+.alt-img:hover{transform:scale(1.04)}
+.alt-img::before{content:"";position:absolute;inset:0;background:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 50c-4-7-14-3-10 5l10 9 10-9c4-8-6-12-10-5z' fill='%23fff' opacity='.12'/%3E%3C/svg%3E")}
+.alt-img svg{width:38%;color:#fff;position:relative;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
+
+/* Über mich */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2rem}
+.about .photo-frame{width:min(300px,100%)}
+.about h3{font-size:2rem}
+.about h4{font-size:1.15rem;font-weight:600;margin:.4rem 0 1rem;color:var(--rose-l)}
+.about ul{list-style:none}
+.about li{padding-left:1.4rem;position:relative;margin:.35rem 0}
+.about li::before{content:"♥";position:absolute;left:0;color:var(--rose);font-size:.8rem;top:.2rem}
+.quote{font-family:var(--serif);font-style:italic;font-size:1.25rem;max-width:760px;margin:3rem auto 0;text-align:center;opacity:.95}
+
+.icon-top{width:56px;margin:0 auto 1rem;color:var(--rose)}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.step{display:flex;gap:.6rem;align-items:flex-start}
+.step .num{font-family:var(--serif);font-size:5.5rem;line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-family:var(--sans);font-size:.95rem;text-transform:uppercase;margin:.3rem 0 .4rem;color:var(--plum)}
+.step p{font-size:.86rem;line-height:1.5}
+
+/* FAQ */
+.faq{max-width:900px;margin:auto}
+.faq details{border-bottom:1px solid rgba(255,255,255,.2);padding:1.1rem 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:.9rem;align-items:center;font-weight:600;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"?";flex:none;width:30px;height:30px;border:2px solid var(--rose-l);color:var(--rose-l);border-radius:50%;display:grid;place-items:center;font-size:.9rem;transition:transform .3s}
+.faq details[open] summary::before{transform:rotate(360deg);background:var(--rose-l);color:var(--plum)}
+.faq details p{padding:.6rem 0 0 2.8rem;font-size:.95rem;opacity:.9}
+
+/* Abschluss */
+.final{position:relative;text-align:center;color:#fff;padding:7rem 0;overflow:hidden;background:var(--plum)}
+.final .hero-bg{opacity:.7}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,rgba(43,20,36,.5),var(--plum) 75%)}
+.final .wrap{position:relative;z-index:2}
+.final h2{color:#fff;margin-bottom:1.2rem}
+.final p{max-width:620px;margin:0 auto 2rem;opacity:.9}
+.final .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.final .btn.light{background:transparent;color:#fff;border-color:#fff}
+
+footer{background:var(--plum);color:#fff;font-size:.9rem;border-top:1px solid rgba(255,255,255,.1)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem;padding:3rem 0}
+.foot .logo{width:200px;margin-bottom:1rem}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--rose-l)}
+.foot li{list-style:none;display:flex;gap:.6rem;align-items:center;margin:.35rem 0}
+.foot li svg{width:16px;flex:none;color:var(--rose-l)}
+.foot h4{font-weight:500;margin-bottom:.8rem}
+.legal{border-top:2px solid var(--rose);padding:1rem 0;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.legal a{margin-right:1.2rem;text-decoration:none}
+
+/* Scroll-Animationen */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.from-left{transform:translateX(-50px)}
+.reveal.from-right{transform:translateX(50px)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+.float-heart{position:absolute;z-index:1;color:var(--rose);opacity:.5;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+
+@media (max-width:900px){
+  .menu{position:fixed;inset:0;background:var(--plum);flex-direction:column;justify-content:center;font-size:1.3rem;transform:translateX(100%);transition:transform .4s}
+  .menu.open{transform:none}
+  .burger{display:block;position:relative;z-index:60}
+  .split,.proof,.alt,.about,.phase,.phase.flip{grid-template-columns:1fr}
+  .phase.flip .phase-info,.alt.flip .alt-txt{order:0}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:520px){.tiles,.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Logo-Symbol einmal definiert, mehrfach genutzt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b8c6"/><stop offset=".55" stop-color="#d77f97"/><stop offset="1" stop-color="#b85c78"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 400 96">
+      <g fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round"><path d="M10 44 Q44 72 78 44"/><path d="M18 53 l-7 10 M30 60 l-4 12 M44 62 v13 M58 60 l4 12 M70 53 l7 10"/></g>
+      <path fill="url(#rg)" d="M62 8 l3.2 9.3 9.3 3.2 -9.3 3.2 -3.2 9.3 -3.2 -9.3 -9.3 -3.2 9.3 -3.2z"/>
+      <path fill="#d77f97" d="M78 26 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z"/>
+      <path fill="#e8a3b5" d="M30 22 c-3-5-10-2-7 4 l7 6 7-6 c3-6-4-9-7-4z"/>
+      <text x="100" y="54" font-family="'Playfair Display',Georgia,serif" font-style="italic" font-size="44" fill="currentColor">Beauty Fee</text>
+      <text x="102" y="80" font-family="Poppins,Arial,sans-serif" font-size="11" letter-spacing="1.9" fill="#f4b8c6">ANDREA MÜLLER · BEAUTY CONSULTANT</text>
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></symbol>
+    <symbol id="i-lash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 18q20 18 40 0"/><path d="M9 23l-4 6M17 27l-2 7M24 28v7M31 27l2 7M39 23l4 6"/></g></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Beauty Fee – zur Startseite"><svg viewBox="0 0 400 96"><use href="#logo"/></svg></a>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <ul class="menu">
+      <li><a href="#top">Startseite</a></li>
+      <li><a href="#angebote">Angebote</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#faq">Fragen</a></li>
+      <li><a href="#kontakt" class="cta">Termin</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" data-parallax=".35"></div>
+  <svg class="float-heart" style="left:9%;top:24%;width:34px"><use href="#i-heart"/></svg>
+  <svg class="float-heart" style="right:11%;top:32%;width:24px;animation-delay:-3s"><use href="#i-heart"/></svg>
+  <div class="hero-inner wrap">
+    <span class="pill reveal">Für alle, die sich in ihrer Haut wohlfühlen möchten:</span>
+    <h1 class="reveal d1">Ich bringe dich äußerlich und innerlich <em>zum Strahlen</em></h1>
+    <a href="#kontakt" class="btn reveal d2"><svg><use href="#i-cal"/></svg>Kostenlose Beratung anfragen</a>
+  </div>
+  <div class="trust reveal d3">
+    <p>101 Empfehlungen aus der Nachbarschaft auf nebenan.de</p>
+    <div class="marquee"><div class="marquee-track">
+      <span>Hydra Happiness</span><span>Detox für deine Haut</span><span>Schöne Haut in 2 Minuten</span><span>Quicky Make-up</span><span>Gala Make-up</span><span>Beauty Partys</span><span>Beauty Mobil</span><span>Schmink-Workshops</span>
+      <span aria-hidden="true">Hydra Happiness</span><span aria-hidden="true">Detox für deine Haut</span><span aria-hidden="true">Schöne Haut in 2 Minuten</span><span aria-hidden="true">Quicky Make-up</span><span aria-hidden="true">Gala Make-up</span><span aria-hidden="true">Beauty Partys</span><span aria-hidden="true">Beauty Mobil</span><span aria-hidden="true">Schmink-Workshops</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- INTRO-KARTE -->
+<div class="overlap">
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="split">
+        <div>
+          <span class="pill">„Verliebe dich in deine Haut“</span>
+          <h2>Deine Auszeit vom Alltag</h2>
+          <p>Ich liebe meine Tätigkeit, für andere da zu sein, ihnen eine schöne Auszeit zu bereiten und sie zu inspirieren, sich wohlzufühlen – und sich in ihre Haut zu verlieben.</p>
+          <p>Ich biete dir alles an, was du brauchst, um dich wohler in deiner Haut zu fühlen und deine Ausstrahlung zu verbessern – mit hochwertigen, innovativen Produkten, in die auch du dich verlieben wirst.</p>
+          <a href="#kontakt" class="btn" style="margin-top:.8rem"><svg><use href="#i-cal"/></svg>Kostenlose Beratung anfragen</a>
+        </div>
+        <div class="photo-frame reveal from-right d2"><img src="av1.jpg" alt="Andrea Müller, Beauty Consultant aus Kriftel"></div>
+      </div>
+    </div>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </div>
+</div>
+
+<!-- EMPFEHLUNGEN -->
+<section>
+  <div class="wrap">
+    <p class="kicker center reveal">Die Nachbarschaft sagt es am besten:</p>
+    <h2 class="center reveal d1">Empfohlen von Herzen –<br>direkt aus Kriftel und Umgebung</h2>
+    <div class="divider reveal d2"></div>
+    <div class="proof">
+      <div class="counter-card reveal from-left">
+        <div class="counter" data-count="101">0</div>
+        <p>Empfehlungen auf nebenan.de</p>
+      </div>
+      <div class="txt reveal from-right d1">
+        <p>Jede Beratung ist <strong>kostenlos</strong> – ob einzeln, im Doppelpack oder als Beauty Party im Kreis deiner liebsten Frauen (und Männer, auch sie dürfen sich pflegen 😉).</p>
+        <p>Ganz unverbindlich: Wir schauen uns gemeinsam deine Haut an und finden auch für sehr empfindliche Haut die richtigen Produkte.</p>
+        <a href="#angebote" class="btn light">♥ Meine Angebote ansehen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANGEBOTE -->
+<section class="dark" id="angebote">
+  <div class="wrap">
+    <h2 class="center reveal">Deine Beauty-Auszeit –<br>in drei Varianten</h2>
+    <div class="divider reveal d1"></div>
+
+    <div class="phase">
+      <div class="phase-info reveal from-left">
+        <h3 class="phase-title"><svg><use href="#i-lash"/></svg>Pflege</h3>
+        <p class="sub">Hautpflege & Beratung</p>
+        <p class="meta">Einzeln oder im Doppelpack · Preis: <b>kostenlos</b></p>
+        <p class="desc">Wir reinigen deine Haut gründlich und versorgen sie danach mit Feuchtigkeit und Vitaminen – für mehr Straffheit und einen strahlenden Teint.</p>
+        <a href="#kontakt" class="btn"><svg><use href="#i-cal"/></svg>Termin anfragen</a>
+      </div>
+      <div class="tiles">
+        <div class="tile reveal d1"><h3>Hydra Happiness</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M32 6C22 20 14 30 14 40a18 18 0 0 0 36 0c0-10-8-20-18-34z"/><path d="M24 42a8 8 0 0 0 8 8"/></svg><p>Vitamin-Feuchtigkeits-Boost mit Peeling, Seren und Masken für ein mega Hautgefühl.</p></div>
+        <div class="tile reveal d2"><h3>Detox für deine Haut</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 50C14 26 30 12 52 12c0 22-14 38-38 38z"/><path d="M14 50l22-22"/></svg><p>Tiefenreinigung, danach Feuchtigkeit und Vitamine – für eine schöne, strahlende Haut.</p></div>
+        <div class="tile reveal d3"><h3>Schöne Haut in 2 Min.</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="34" r="22"/><path d="M32 20v14l9 6M26 6h12"/></svg><p>Die schnelle Pflegeroutine für jeden Tag – einfach, wirksam, alltagstauglich.</p></div>
+        <div class="tile reveal d2"><h3>Anti-Aging</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M32 6l6 18h18l-14 11 5 18-15-11-15 11 5-18L8 24h18z"/></svg><p>Reduziere das Erscheinungsbild feiner Linien und Fältchen mit spezialisierter Pflege.</p></div>
+        <div class="tile reveal d3"><h3>Individuelle Tipps</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14M22 28h12M28 22v12"/></svg><p>Persönliche Pflege-Tipps, perfekt abgestimmt auf deine Hautbedürfnisse und Wünsche.</p></div>
+      </div>
+    </div>
+
+    <div class="phase flip">
+      <div class="phase-info reveal from-right">
+        <h3 class="phase-title"><svg><use href="#i-lash"/></svg>Party</h3>
+        <p class="sub">Beauty Party & Beauty Mobil</p>
+        <p class="meta">Bei dir zu Hause · mit 2–5 Gästen · <b>kostenlos</b></p>
+        <p class="desc">Ich komme mit meinem Beauty Mobil zu dir nach Hause – ganz entspannt für dich. Lade deine Lieblingsmenschen ein und lasst euch verwöhnen.</p>
+        <a href="#kontakt" class="btn"><svg><use href="#i-cal"/></svg>Beauty Party anfragen</a>
+      </div>
+      <div class="tiles">
+        <div class="tile reveal d1"><h3>Beauty Mobil</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 30L32 10l24 20M14 26v28h36V26"/><path d="M32 46c-4-4-9-6-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 5-5 7-9 11z"/></svg><p>Ich komme zu dir – du musst nirgendwo hin.</p></div>
+        <div class="tile reveal d2"><h3>Lieblingsmenschen</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="22" cy="22" r="8"/><circle cx="42" cy="22" r="8"/><path d="M8 52c0-9 6-16 14-16s14 7 14 16M28 52c0-9 6-16 14-16s14 7 14 16"/></svg><p>Ein Wohlfühl-Erlebnis im Kreis deiner liebsten Frauen und Männer.</p></div>
+        <div class="tile reveal d3"><h3>Tiefenentspannung</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M32 50c-10-6-14-14-14-24 6 2 11 6 14 12 3-6 8-10 14-12 0 10-4 18-14 24z"/><path d="M32 38c-2-8-2-16 0-26 2 10 2 18 0 26zM8 50c8 4 40 4 48 0"/></svg><p>Lass den Alltagsstress hinter dir und genieße Momente der Ruhe.</p></div>
+        <div class="tile reveal d2"><h3>Geschenk für dich</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="24" width="44" height="30" rx="2"/><path d="M6 16h52v8H6zM32 16v38M32 16c-6-10-16-8-14 0M32 16c6-10 16-8 14 0"/></svg><p>Als Gastgeberin bekommst du ein tolles Geschenk deiner Wahl.</p></div>
+        <div class="tile reveal d3"><h3>Exklusive Angebote</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M34 8h20v20L28 54 8 34z"/><circle cx="44" cy="18" r="3"/></svg><p>Besondere Angebote für alle Teilnehmerinnen und Teilnehmer.</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-info reveal from-left">
+        <h3 class="phase-title"><svg><use href="#i-lash"/></svg>Glow</h3>
+        <p class="sub">Make-up & Workshops</p>
+        <p class="meta">Bei mir in Kriftel oder bei dir · <b>nach Vereinbarung</b></p>
+        <p class="desc">Vom schnellen Alltags-Look bis zum großen Auftritt: Ich zeige dir, wie du deine Schönheit gekonnt in Szene setzt.</p>
+        <a href="#kontakt" class="btn"><svg><use href="#i-cal"/></svg>Platz reservieren</a>
+      </div>
+      <div class="tiles">
+        <div class="tile reveal d1"><h3>Quicky Make-up</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M24 58V34h16v24zM26 34V22l12-10v22"/></svg><p>Der perfekte Look in wenigen Minuten – frisch und natürlich.</p></div>
+        <div class="tile reveal d2"><h3>Gala Make-up</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M14 8h36l8 14-26 34L6 22zM6 22h52M22 8l-4 14 14 34 14-34-4-14"/></svg><p>Strahlend schön für besondere Anlässe und große Abende.</p></div>
+        <div class="tile reveal d3"><h3>Schmink-Workshop</h3><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M44 6l14 14-22 22-14-14zM22 28L8 56l28-14"/></svg><p>Hautpflege- & Schmink-Workshop – ich nehme mir Zeit für dich.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SO VERWÖHNE ICH DICH -->
+<section>
+  <div class="wrap">
+    <p class="kicker center reveal">So verwöhne ich dich:</p>
+    <h2 class="center reveal d1">Bei mir stehst DU im Mittelpunkt</h2>
+    <div class="alt">
+      <div class="alt-txt reveal from-left"><h3>Persönlich</h3><p>Ich schaue mir deine Haut ganz genau an und nehme mir Zeit für dich. Du bekommst Pflege-Tipps und Empfehlungen, die wirklich zu dir passen – auch bei sehr empfindlicher Haut.</p></div>
+      <div class="alt-img reveal from-right d1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M32 54s-20-12-20-27a10 10 0 0 1 20-5 10 10 0 0 1 20 5c0 15-20 27-20 27z"/></svg></div>
+    </div>
+    <div class="alt flip">
+      <div class="alt-txt reveal from-right"><h3>Unverbindlich</h3><p>Jede Beratung ist kostenlos und ganz unverbindlich. Du lernst hochwertige Produkte kennen, die deine Haut intensiv pflegen, dein Hautbild verbessern und ihr einen strahlenden Teint verleihen.</p></div>
+      <div class="alt-img reveal from-left d1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M32 6l5 15h16l-13 9 5 16-13-10-13 10 5-16-13-9h16z"/><path d="M50 44l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- GESCHENKE -->
+<div class="overlap rev">
+  <div class="wrap">
+    <div class="card center reveal">
+      <h2>Geschenke, die von Herzen kommen</h2>
+      <div class="divider" style="margin:1.2rem auto 1.6rem"></div>
+      <p style="max-width:720px;margin:0 auto 1rem">Schenke etwas Wertvolles – deine Zeit: eine gemeinsame Verwöhn-Auszeit, Wellness nicht nur für den Körper, sondern auch für die Seele. Oder einen Geschenkgutschein für neue Lieblings-Hautpflege und Kosmetik, ein Verwöhn-Set für Ihn oder den Lieblings-Lippenstift für Sie.</p>
+      <p style="max-width:720px;margin:0 auto 1.8rem"><strong>Persönliche Lieferung oder Versand direkt zu dir – frei Haus.</strong></p>
+      <a href="https://www.marykay.de/de-de/products" target="_blank" rel="noopener" class="btn">♥ Produkte entdecken</a>
+    </div>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative;z-index:2"><path d="M5 9l7 7 7-7"/></svg>
+  </div>
+</div>
+
+<!-- ÜBER MICH -->
+<section class="dark" id="ueber-mich" style="padding-top:3rem">
+  <div class="wrap">
+    <h2 class="center reveal">Darf ich mich vorstellen?</h2>
+    <div class="about">
+      <div class="photo-frame reveal from-left"><img src="av1.jpg" alt="Porträt von Andrea Müller"></div>
+      <div class="reveal from-right d1">
+        <h3>Andrea Müller</h3>
+        <h4>Deine Beauty Fee aus Kriftel</h4>
+        <ul>
+          <li>Beauty-Expertin aus Leidenschaft</li>
+          <li>Selbstständige Schönheits-Consultant mit Mary Kay</li>
+          <li>Mit dem Beauty Mobil komme ich zu dir nach Hause</li>
+          <li>101 Empfehlungen aus der Nachbarschaft</li>
+        </ul>
+      </div>
+    </div>
+    <p class="quote reveal">„Ich bin sehr gespannt, wen ich mit meiner Freude und Leidenschaft bei dem, was ich tue, inspirieren und beschenken darf.“</p>
+  </div>
+</section>
+
+<!-- FÜR WEN -->
+<div class="overlap">
+  <div class="wrap">
+    <div class="card center reveal">
+      <svg class="icon-top"><use href="#i-heart"/></svg>
+      <h2>Für wen ist die Beauty-Auszeit?</h2>
+      <p style="max-width:760px;margin:1.4rem auto 1rem">Für alle, die sich etwas Gutes tun möchten: Frauen und Männer, junge und reife Haut, Pflege-Neulinge und Make-up-Fans. Du brauchst kein Vorwissen – nur Lust, dir eine kleine Auszeit zu gönnen.</p>
+      <p style="max-width:760px;margin:0 auto">Hast du sehr empfindliche Haut? Kein Problem – gemeinsam finden wir die richtigen Produkte für dich.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABLAUF -->
+<section>
+  <div class="wrap">
+    <h2 class="center reveal">So einfach geht’s</h2>
+    <p class="center reveal d1" style="margin-top:1rem">In vier Schritten zu deiner persönlichen Beauty-Auszeit:</p>
+    <div class="steps">
+      <div class="step reveal d1"><span class="num">1</span><div><h3>Nachricht</h3><p>Schreib mir eine E-Mail oder ruf mich einfach an.</p></div></div>
+      <div class="step reveal d2"><span class="num">2</span><div><h3>Termin & Ort</h3><p>Wir finden einen Termin – bei mir in Kriftel oder bei dir zu Hause.</p></div></div>
+      <div class="step reveal d3"><span class="num">3</span><div><h3>Deine Auszeit</h3><p>Wir schauen uns deine Haut an, pflegen und verwöhnen sie.</p></div></div>
+      <div class="step reveal d4"><span class="num">4</span><div><h3>Strahlen</h3><p>Deine Lieblingsprodukte bekommst du persönlich oder frei Haus.</p></div></div>
+    </div>
+    <p class="center" style="margin-top:3rem"><a href="#kontakt" class="btn reveal"><svg><use href="#i-cal"/></svg>Kostenlose Beratung anfragen</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="dark" id="faq">
+  <div class="wrap">
+    <h2 class="center reveal">Häufig gestellte Fragen</h2>
+    <div class="divider reveal"></div>
+    <div class="faq">
+      <details class="reveal"><summary>Was kostet die Beratung?</summary><p>Nichts. Jede Beratung ist kostenlos – egal ob einzeln, im Doppelpack oder als Beauty Party.</p></details>
+      <details class="reveal"><summary>Muss ich etwas kaufen?</summary><p>Nein. Die Beauty-Auszeit ist ganz unverbindlich. Wenn du dich in ein Produkt verliebst, bestelle ich es gerne für dich.</p></details>
+      <details class="reveal"><summary>Wo findet die Beratung statt?</summary><p>Bei mir zu Hause in Kriftel (die Plätze sind begrenzt) oder mit meinem Beauty Mobil bei dir zu Hause.</p></details>
+      <details class="reveal"><summary>Dürfen auch Männer kommen?</summary><p>Natürlich! Auch Männer dürfen sich pflegen 😉 – es gibt sogar eigene Verwöhn-Sets für Ihn.</p></details>
+      <details class="reveal"><summary>Wie bekomme ich meine Produkte?</summary><p>Ich liefere sie dir persönlich oder schicke sie dir per Versand direkt frei Haus.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ABSCHLUSS / KONTAKT -->
+<section class="final" id="kontakt">
+  <div class="hero-bg" data-parallax=".25"></div>
+  <div class="wrap">
+    <h2 class="reveal">Neugierig geworden?</h2>
+    <p class="reveal d1">Dann freue ich mich auf deine Nachricht! Termine gibt es ganz flexibel nach Vereinbarung.<br><em style="font-family:var(--serif)">Deine Beauty Fee Andrea</em></p>
+    <div class="btns reveal d2">
+      <a href="mailto:beauty-andrea.mueller@gmx.de?subject=Anfrage%20Beauty-Beratung" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail schreiben</a>
+      <a href="tel:+491782562110" class="btn light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>0178 2562110</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" class="logo" aria-label="Beauty Fee"><svg viewBox="0 0 400 96"><use href="#logo"/></svg></a>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Königsberger Str. 47, 65830 Kriftel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:beauty-andrea.mueller@gmx.de">beauty-andrea.mueller@gmx.de</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+491782562110">0178 2562110</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Mehr von der Beauty Fee</h4>
+      <ul><li><a href="#angebote">Angebote</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="https://www.marykay.de/de-de/products" target="_blank" rel="noopener">Produkte</a></li></ul>
+    </div>
+    <div>
+      <h4>Termine</h4>
+      <ul><li>Nach Vereinbarung</li><li>In Kriftel oder bei dir zu Hause</li></ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <div><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+    <div>© <span id="year">2026</span> Andrea Müller · Unabhängige Beauty Consultant</div>
+  </div>
+</footer>
+
+<script>
+// Header beim Scrollen einfärben + Parallax
+const header=document.querySelector('header'),par=[...document.querySelectorAll('[data-parallax]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',scrollY>40);
+  if(!reduce)par.forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform=`translateY(${-r.top*el.dataset.parallax}px)`});
+},{passive:true});
+
+// Mobiles Menü
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+
+// Einblenden beim Scrollen + Zähler
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');io.unobserve(e.target);
+  const c=e.target.querySelector('[data-count]');
+  if(c){const end=+c.dataset.count,t0=performance.now();
+    const tick=t=>{const p=Math.min((t-t0)/1600,1);c.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+    reduce?c.textContent=end:requestAnimationFrame(tick)}
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
